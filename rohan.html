@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohan Maurya | Portfolio</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4f46e5', // Indigo-600
+                        secondary: '#1e1b4b',
+                        dark: '#0f172a', // Slate-900
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4338ca;
+        }
+
+        /* Fade-in Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill Card Hover Effect */
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+            border-color: #4f46e5;
+        }
+
+        /* Profile image glow */
+        .profile-glow {
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.6);
+            animation: pulse-glow 3s infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px rgba(79, 70, 229, 0.4); }
+            100% { box-shadow: 0 0 40px rgba(79, 70, 229, 0.8); }
+        }
+
+        /* Typing cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white relative">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full bg-dark/90 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-bold text-2xl tracking-wider text-white">
+                    Rohan Maurya<span class="text-primary">.</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#about" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#education" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Education</a>
+                        <a href="#skills" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#contact" class="bg-primary hover:bg-indigo-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-all shadow-lg shadow-indigo-500/30">Contact Me</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-gray-900 border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#education" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Education</a>
+                <a href="#skills" class="hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#contact" class="text-primary block px-3 py-2 rounded-md text-base font-medium">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 md:pt-48 md:pb-32 px-4 max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between min-h-screen">
+        <div class="w-full md:w-3/5 mt-12 md:mt-0 fade-in">
+            <p class="text-primary font-semibold text-lg mb-2 tracking-wide">Hello, Welcome to my portfolio!</p>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">Rohan Maurya</span>
+            </h1>
+            <h2 class="text-2xl md:text-3xl text-gray-400 font-medium mb-6 h-10">
+                <span id="typing-text" class="typing-cursor"></span>
+            </h2>
+            <p class="text-gray-400 mb-8 max-w-lg leading-relaxed text-lg">
+                A multi-talented professional specializing in Web Development, Graphic Design, Video Editing, and Accounting. Turning ideas into beautiful, functional realities.
+            </p>
+            <div class="flex gap-4">
+                <a href="#contact" class="bg-primary hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-full transition-all shadow-lg shadow-indigo-500/40 transform hover:-translate-y-1">
+                    Hire Me
+                </a>
+                <a href="#skills" class="bg-transparent border border-gray-600 hover:border-primary hover:text-primary text-gray-300 font-semibold py-3 px-8 rounded-full transition-all">
+                    My Skills
+                </a>
+            </div>
+        </div>
+        <div class="w-full md:w-2/5 flex justify-center fade-in">
+            <div class="relative">
+                <!-- Background decorative blob -->
+                <div class="absolute -inset-4 bg-gradient-to-r from-primary to-purple-600 rounded-full blur-2xl opacity-40"></div>
+                <!-- Profile Image: Replace the src below with your actual photo URL -->
+                <img src="20260524_190105-IMG_STYLE.jpg?name=Rohan+Maurya&background=4f46e5&color=fff&size=400&font-size=0.33&bold=true" 
+                     alt="Rohan Maurya" 
+                     class="relative rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-gray-800 profile-glow z-10">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold inline-block border-b-4 border-primary pb-2">About Me</h2>
+            </div>
+            <div class="bg-gray-900 border border-gray-700 rounded-2xl p-8 md:p-12 shadow-2xl fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-white">Who am I?</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            I am Rohan Maurya, a passionate and dedicated individual with a diverse skill set ranging from technical coding and web development to creative graphic design and professional video editing. I also have strong expertise in data management and accounting tools like Excel and Tally.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            My goal is to leverage my multi-disciplinary background to deliver high-quality, impactful results for every project I take on.
+                        </p>
+                    </div>
+                    <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                        <h3 class="text-xl font-semibold mb-6 text-white border-b border-gray-700 pb-2">Personal Information</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-user text-primary mt-1 mr-4 w-5"></i>
+                                <div>
+                                    <span class="block text-sm text-gray-500">Name</span>
+                                    <span class="text-gray-200 font-medium">Rohan Maurya</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-phone text-primary mt-1 mr-4 w-5"></i>
+                                <div>
+                                    <span class="block text-sm text-gray-500">Phone</span>
+                                    <span class="text-gray-200 font-medium">9369942557</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-envelope text-primary mt-1 mr-4 w-5"></i>
+                                <div>
+                                    <span class="block text-sm text-gray-500">Email</span>
+                                    <span class="text-gray-200 font-medium">lollymaurya@gmail.com</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-location-dot text-primary mt-1 mr-4 w-5"></i>
+                                <div>
+                                    <span class="block text-sm text-gray-500">Address</span>
+                                    <span class="text-gray-200 font-medium leading-tight block mt-1">Prahaladpur dabariya<br>Chandauli, UP 232105</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold inline-block border-b-4 border-primary pb-2">Education</h2>
+            </div>
+            
+            <div class="relative border-l-4 border-gray-700 ml-3 md:ml-1/2 max-w-4xl mx-auto">
+                
+                <!-- Graduation -->
+                <div class="mb-10 ml-8 fade-in">
+                    <div class="absolute w-6 h-6 bg-primary rounded-full -left-[15px] border-4 border-gray-900"></div>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg hover:border-primary transition-colors">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Graduation</h3>
+                        </div>
+                        <h4 class="text-primary font-medium mb-2">Mahatma Gandhi Kashi Vidyapeeth, Varanasi</h4>
+                        <p class="text-gray-400 text-sm">Successfully completed graduation degree, building a strong academic foundation.</p>
+                    </div>
+                </div>
+
+                <!-- ADCA -->
+                <div class="mb-10 ml-8 fade-in">
+                    <div class="absolute w-6 h-6 bg-primary rounded-full -left-[15px] border-4 border-gray-900"></div>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg hover:border-primary transition-colors">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">ADCA Course</h3>
+                        </div>
+                        <h4 class="text-primary font-medium mb-2">Advance Diploma in Computer Applications</h4>
+                        <p class="text-gray-400 text-sm">Gained practical knowledge in computer applications, programming fundamentals, and software utilization.</p>
+                    </div>
+                </div>
+
+                <!-- 12th -->
+                <div class="mb-10 ml-8 fade-in">
+                    <div class="absolute w-6 h-6 bg-primary rounded-full -left-[15px] border-4 border-gray-900"></div>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg hover:border-primary transition-colors">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Intermediate (12th)</h3>
+                        </div>
+                        <h4 class="text-primary font-medium mb-2">UP Board</h4>
+                        <p class="text-gray-400 text-sm">Completed higher secondary education with a focus on core subjects.</p>
+                    </div>
+                </div>
+
+                <!-- 10th -->
+                <div class="ml-8 fade-in">
+                    <div class="absolute w-6 h-6 bg-primary rounded-full -left-[15px] border-4 border-gray-900"></div>
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg hover:border-primary transition-colors">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">High School (10th)</h3>
+                        </div>
+                        <h4 class="text-primary font-medium mb-2">UP Board</h4>
+                        <p class="text-gray-400 text-sm">Completed secondary education.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold inline-block border-b-4 border-primary pb-2">My Skills</h2>
+                <p class="text-gray-400 mt-6 max-w-2xl mx-auto">A blend of technical, creative, and administrative expertise.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Skill 1 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-blue-500 shadow-lg shadow-blue-500/20">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Web Development</h3>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-green-500 shadow-lg shadow-green-500/20">
+                        <i class="fas fa-code text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Coding</h3>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-purple-500 shadow-lg shadow-purple-500/20">
+                        <i class="fas fa-video text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Pro Video Editing</h3>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-yellow-500 shadow-lg shadow-yellow-500/20">
+                        <i class="fas fa-wand-magic-sparkles text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Video Enhance</h3>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-pink-500 shadow-lg shadow-pink-500/20">
+                        <i class="fas fa-pen-nib text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Graphic Designer</h3>
+                </div>
+
+                <!-- Skill 6 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-cyan-500 shadow-lg shadow-cyan-500/20">
+                        <i class="fas fa-image text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Photoshop Specialist</h3>
+                </div>
+
+                <!-- Skill 7 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-emerald-500 shadow-lg shadow-emerald-500/20">
+                        <i class="fas fa-file-excel text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Excel Expert</h3>
+                </div>
+
+                <!-- Skill 8 -->
+                <div class="skill-card bg-gray-900 p-6 rounded-xl border border-gray-700 flex flex-col items-center text-center fade-in">
+                    <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-red-500 shadow-lg shadow-red-500/20">
+                        <i class="fas fa-calculator text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-white">Tally Program</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold inline-block border-b-4 border-primary pb-2">Get In Touch</h2>
+                <p class="text-gray-400 mt-6 max-w-2xl mx-auto">Have a project in mind or want to collaborate? Feel free to reach out to me via phone, email, or by visiting my address.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-5xl mx-auto">
+                <!-- Phone Card -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-700 fade-in skill-card">
+                    <div class="w-16 h-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center mb-6 text-primary">
+                        <i class="fas fa-phone-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Phone</h3>
+                    <p class="text-gray-400">Call me directly</p>
+                    <p class="text-primary font-bold mt-2 text-lg">9369942557</p>
+                </div>
+
+                <!-- Email Card -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-700 fade-in skill-card">
+                    <div class="w-16 h-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center mb-6 text-primary">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Email</h3>
+                    <p class="text-gray-400">Send me an email</p>
+                    <a href="mailto:lollymaurya@gmail.com" class="text-primary font-bold mt-2 text-base hover:underline break-words">lollymaurya@gmail.com</a>
+                </div>
+
+                <!-- Address Card -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-700 fade-in skill-card">
+                    <div class="w-16 h-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center mb-6 text-primary">
+                        <i class="fas fa-map-marker-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Location</h3>
+                    <p class="text-gray-400">Visit my place</p>
+                    <p class="text-primary font-medium mt-2 text-sm leading-relaxed">
+                        Prahaladpur dabariya<br>Chandauli, UP 232105
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-2xl font-bold text-white mb-4 md:mb-0">
+                Rohan Maurya<span class="text-primary">.</span>
+            </div>
+            <p class="text-gray-500 text-sm text-center md:text-left">
+                &copy; <span id="year"></span> Rohan Maurya. All rights reserved.
+            </p>
+            <div class="flex space-x-4 mt-4 md:mt-0 text-gray-400">
+                <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-github text-xl"></i></a>
+                <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+    <center> Have Good Day Today </center>
+    <!-- JavaScript for Animations and Interactions -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Typing Effect logic
+        const titles = ["Web Developer", "Graphic Designer", "Video Editor", "Excel & Tally Expert"];
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+        
+        function typeEffect() {
+            const currentTitle = titles[titleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentTitle.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentTitle.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentTitle.length) {
+                typeSpeed = 2000; // Pause at end of word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+                typeSpeed = 500; // Pause before typing new word
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+
+        // Start typing effect after a short delay
+        setTimeout(typeEffect, 1000);
+
+        // Intersection Observer for Scroll Fade-in Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target); // Stop observing once it has appeared
+                }
+            });
+        }, observerOptions);
+
+        // Select all elements with the 'fade-in' class and observe them
+        document.querySelectorAll('.fade-in').forEach((element) => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
+
+```
